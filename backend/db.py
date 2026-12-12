@@ -106,6 +106,11 @@ CREATE TABLE IF NOT EXISTS audit_log(
   actor TEXT,
   created_at TEXT
 );
+-- 并发抢盖归档章的数据库级兜底：同一报告只允许一条正式归档封存主行。
+-- 草稿/未盖印记录不受此索引限制；封存写口在事务内先过 seal_guard 门闩。
+CREATE UNIQUE INDEX IF NOT EXISTS ux_seal_stamps_official_rpt
+  ON seal_stamps(rpt_no) WHERE status = '已封存';
+CREATE INDEX IF NOT EXISTS ix_seal_stamps_rpt_no ON seal_stamps(rpt_no);
 """
 
 
@@ -120,8 +125,12 @@ def data_dir() -> Path:
 def connect() -> sqlite3.Connection:
     folder = data_dir()
     folder.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(folder / "nestpack.sqlite3")
+    conn = sqlite3.connect(folder / "nestpack.sqlite3", timeout=15.0)
     conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA busy_timeout=15000")
+    except sqlite3.DatabaseError:
+        pass
     return conn
 
 

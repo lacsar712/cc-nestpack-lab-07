@@ -100,47 +100,49 @@ def board() -> dict[str, Any]:
 
 
 def seal_check(rpt_no: str) -> dict[str, Any]:
-    key = (rpt_no or "").strip()
-    if not key:
-        return {"status": "阻塞", "seal_ok": False, "reason": "要先点名一条展开对抗报告"}
-    with connect() as conn:
-        row = conn.execute("SELECT * FROM expand_reports WHERE rpt_no=?", (key,)).fetchone()
-        deep = conn.execute(
-            "SELECT gate_no, measured_depth, max_depth, status FROM depth_gates WHERE status IN ('嵌套过深','深度未过')"
-        ).fetchall()
-        bad_inner = conn.execute(
-            "SELECT object_no, status FROM inner_objects WHERE status IN ('内层伪装','循环嵌套','核验未过')"
-        ).fetchall()
-        sniff_bad = conn.execute(
-            "SELECT sniff_no, status FROM outer_sniffs WHERE status IN ('嗅探失败','外层未闭')"
-        ).fetchall()
-    if not row:
-        return {"status": "阻塞", "seal_ok": False, "reason": "找不到报告号 " + key}
-    reasons = []
-    if row["status"] != "报告通过":
-        reasons.append("报告 " + key + " 当前是" + str(row["status"]) + "，不是报告通过")
-    if str(row["verdict"] or "") != "可封存":
-        reasons.append("报告结论不是可封存")
-    if float(row["score"] or 0) < 80:
-        reasons.append("对抗分低于 80")
-    if deep:
-        reasons.append("仍有 " + str(len(deep)) + " 条深度闸未过或嵌套过深")
-    if bad_inner:
-        reasons.append("仍有 " + str(len(bad_inner)) + " 条内层伪装、循环或核验未过")
-    if sniff_bad:
-        reasons.append("仍有 " + str(len(sniff_bad)) + " 条外层嗅探失败或未闭")
-    if reasons:
-        return {
-            "status": "阻塞",
-            "seal_ok": False,
-            "reason": "；".join(reasons),
-            "report": dict(row),
-            "open_depth": [dict(item) for item in deep],
-            "open_inner": [dict(item) for item in bad_inner],
-        }
-    return {
-        "status": "已封存",
-        "seal_ok": True,
-        "reason": "报告通过且没有未处理的过深、伪装或未闭外层，可以封存",
-        "report": dict(row),
-    }
+    """封存判断（只读）：与封存写口、深度闸附页、报告跨页状态共用 seal_guard。"""
+    from services.seal_guard_loader import get_guard
+
+    return get_guard().evaluate_rpt(rpt_no)
+
+
+def depth_appendix() -> dict[str, Any]:
+    """深度闸策略附页 · 封存对账（闸号 ↔ 对抗报告同源判定）。"""
+    from services.seal_guard_loader import get_guard
+
+    return get_guard().depth_appendix()
+
+
+def report_seal_status() -> dict[str, Any]:
+    """展开对抗报告详情的跨页封存状态。"""
+    from services.seal_guard_loader import get_guard
+
+    return get_guard().report_seal_status()
+
+
+def seal_queue() -> dict[str, Any]:
+    """封存放行队列：报告结论 + 正式封存主行对账。"""
+    from services.seal_guard_loader import get_guard
+
+    return get_guard().seal_queue()
+
+
+def guard_info() -> dict[str, Any]:
+    """封存校验模块版本与规则（热修压测可据此确认模块已换版）。"""
+    from services.seal_guard_loader import get_guard
+
+    return get_guard().guard_info()
+
+
+def seal_stamp(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    """专用归档落印动作（HTTP /api/gate/seal-stamp 的服务入口）。"""
+    from services import seal_stamp_service
+
+    return seal_stamp_service.stamp_report(
+        str((payload or {}).get("rpt_no") or ""),
+        actor,
+        seal_no=(payload or {}).get("seal_no"),
+        signer=(payload or {}).get("signer"),
+        stamp=(payload or {}).get("stamp"),
+        note=(payload or {}).get("note"),
+    )

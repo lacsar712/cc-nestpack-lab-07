@@ -1,0 +1,40 @@
+{
+  "kind": "frontend_dom_smoke",
+  "mode": "archive",
+  "base_url": "http://127.0.0.1:15507",
+  "started_at": "2026-12-12T00:45:51.327Z",
+  "finished_at": "2026-12-12T00:45:53.021Z",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "page_errors": [],
+  "checks": [
+    {
+      "name": "archive branch: RPT-BAD now 可封存 chip",
+      "ok": true,
+      "detail": "可封存"
+    },
+    {
+      "name": "archive branch: stamp button enabled for dispatcher",
+      "ok": true,
+      "detail": "盖归档封存章 disabled=false"
+    },
+    {
+      "name": "archive branch: click stamp succeeds and row flips to 已归档",
+      "ok": true,
+      "detail": "row text=RPT-BAD已归档 · 正式封存报告签 报告通过 · 裁定 可封存 · 分 92已归档 · 正式主行唯一查看缘由关联闸 GAT-DEEP · 账册封存记录 1 条 / 正式 1 条 · 正式主行 SEL-RPT-BAD-20261212084552-6fdcd2 · 已封存报告 RPT-BAD 已报告通过且结论可封存（分 92≥80），关联深度闸 GAT-DEEP 深度通过，作业链无未过异常，可以盖归档封存章"
+    },
+    {
+      "name": "archive branch: success flash shown",
+      "ok": true,
+      "detail": "报告 RPT-BAD 已盖归档封存章（SEL-RPT-BAD-20261212084552-6fdcd2），正式主行已入账"
+    },
+    {
+      "name": "archive branch: stamp button replaced by disabled archived button",
+      "ok": true,
+      "detail": "已归档 · 正式主行唯一"
+    }
+  ],
+  "fatal": null,
+  "verdict": "PASS · 真实页面脚本 DOM 渲染与交互全部符合三面收口"
+}

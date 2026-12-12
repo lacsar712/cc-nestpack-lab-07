@@ -94,3 +94,53 @@ th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; f
   .np-main { padding: 14px 12px 28px; }
   .np-drawer a { font-size: .82rem; padding: 7px 8px; }
 }
+
+/* 封存三面一致对账面板（报告详情 / 深度闸附页 / 封存放行队列） */
+.seal-appendix-meta { margin: 4px 0 10px; font-size: .82rem; }
+.seal-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: #0e2a25;
+}
+.seal-row.blocked { border-color: #8a3a2e; background: #2a1714; }
+.seal-row.ok { border-color: #1f6f5b; background: #10291f; }
+.seal-row-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.seal-key { font-weight: 800; color: var(--teal); letter-spacing: .02em; }
+.seal-row.blocked .seal-key { color: var(--danger); }
+.seal-row-head .chip { margin-right: 0; }
+.seal-meta { margin: 6px 0 4px; font-size: .82rem; line-height: 1.6; }
+.seal-reason {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .28);
+  color: #f3d9d4;
+  font-size: .86rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.seal-row.ok .seal-reason { color: #d7f5e8; }
+.seal-blocker-list { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: .82rem; line-height: 1.7; }
+.seal-stamp-btn, .seal-detail-btn {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: .86rem;
+}
+.seal-detail-btn {
+  margin-left: 0;
+  background: #1a4d44;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.seal-stamp-btn:disabled {
+  background: #3a3f3c;
+  color: #b9c4bf;
+  cursor: not-allowed;
+  font-weight: 700;
+}
+.seal-detail { margin-top: 10px; }
+.seal-detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }

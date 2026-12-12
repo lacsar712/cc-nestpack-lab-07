@@ -45,14 +45,22 @@
     </section>
 
 
+    <section class="card" id="seal-queue-card">
+      <div class="card-head">
+        <h2>封存放行队列 · 归档关闸</h2>
+        <button type="button" id="btn-queue-refresh">刷新队列</button>
+      </div>
+      <p class="seal-appendix-meta muted" id="seal-queue-meta">每条报告一行放行结论，与展开对抗报告详情、深度闸策略附页共用同一封存校验；上游停在「报告未过 / 禁封存」的单子，盖印按钮禁用并展示缘由，后端写口与并发抢盖同样一律退回。加载中…</p>
+      <div id="seal-queue-box">加载中…</div>
+    </section>
     <section class="card">
-      <h2>封存判断</h2>
-      <p class="muted">点名一条展开对抗报告。还有嵌套过深、内层伪装、循环嵌套或外层未闭时，这里会停住。</p>
+      <h2>单报告封存判断</h2>
+      <p class="muted">点名一条展开对抗报告，实时调用封存校验模块查看完整裁定与拦截判据。</p>
       <div class="row">
-        <label>报告号<input id="rpt-no" value="RPT-01" /></label>
+        <label>报告号<input id="rpt-no" value="RPT-BAD" /></label>
         <button type="button" id="btn-seal">判断能否封存</button>
       </div>
-      <pre id="probe-out" class="mono"></pre>
+      <div id="seal-judge-out" class="seal-detail"></div>
     </section>
     <section class="card">
       <h2>阻断队列</h2>

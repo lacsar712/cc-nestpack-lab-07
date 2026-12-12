@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-12T08:41:30+08:00",
+  "base_url": "http://127.0.0.1:15506",
+  "db_path": "/tmp/nestfix-data/nestpack.sqlite3",
+  "total_checks": 29,
+  "passed": 29,
+  "failed": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "admin login for page fetch",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "static /reports.html",
+      "ok": true,
+      "detail": "status=200 marker=True"
+    },
+    {
+      "name": "static /depthgates.html",
+      "ok": true,
+      "detail": "status=200 marker=True"
+    },
+    {
+      "name": "static /seals.html",
+      "ok": true,
+      "detail": "status=200 marker=True"
+    },
+    {
+      "name": "static /static/js/common.js",
+      "ok": true,
+      "detail": "status=200 marker=True len=6633"
+    },
+    {
+      "name": "static /static/js/pages/reports.js",
+      "ok": true,
+      "detail": "status=200 marker=True len=5910"
+    },
+    {
+      "name": "static /static/js/pages/depthgates.js",
+      "ok": true,
+      "detail": "status=200 marker=True len=6377"
+    },
+    {
+      "name": "static /static/js/pages/seals.js",
+      "ok": true,
+      "detail": "status=200 marker=True len=9518"
+    },
+    {
+      "name": "static css seal-panel",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "admin login",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "observer login",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "guard-info v1",
+      "ok": true,
+      "detail": "status=200 version=1.0.0"
+    },
+    {
+      "name": "guard RPT-BAD blocked + full reason",
+      "ok": true,
+      "detail": "missing=[] reason=未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭合"
+    },
+    {
+      "name": "seed red label untouched",
+      "ok": true,
+      "detail": "report=['报告未过', '禁封存', 20.0]"
+    },
+    {
+      "name": "db clean before attacks",
+      "ok": true,
+      "detail": "{\"report\": [\"报告未过\", \"禁封存\", 20.0], \"total\": 0, \"official\": 0}"
+    },
+    {
+      "name": "fake-green-A dedicated stamp 400",
+      "ok": true,
+      "detail": "status=400 body={\"error\": \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭合\", \"code\": \"REPORT_STATUS_NOT_PASSED\", \"verdict\": {\"guard\": \"services.seal_guard\", \"guard_version\": \"1.0.0\", \"rpt_no\": \"R"
+    },
+    {
+      "name": "fake-green-A generic seals 400",
+      "ok": true,
+      "detail": "status=400 body={\"error\": \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭合\"}"
+    },
+    {
+      "name": "fake-green-A zero rows after attacks",
+      "ok": true,
+      "detail": "{\"report\": [\"报告未过\", \"禁封存\", 20.0], \"total\": 0, \"official\": 0}"
+    },
+    {
+      "name": "fake-green-B appendix GAT-DEEP rejected",
+      "ok": true,
+      "detail": "{\"gate_no\": \"GAT-DEEP\", \"job_no\": \"JOB-DEEP\", \"gate_status\": \"嵌套过深\", \"max_depth\": 3.0, \"measured_depth\": 9.0, \"rpt_no\": \"RPT-BAD\", \"report_status\": \"报告未过\", \"verdict\": \"禁封存\", \"score\": 20.0, \"sealable\": false, \"state\": \"拒封存\", \"code\": \"REPORT_STATUS_NOT_PASSED\", \"reason\": \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深"
+    },
+    {
+      "name": "fake-green-B no appendix row seals RPT-BAD",
+      "ok": true,
+      "detail": "items=2"
+    },
+    {
+      "name": "three surfaces identical reason",
+      "ok": true,
+      "detail": "ap='未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-B' rp='未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-B' q='未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-B' check='未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-B'"
+    },
+    {
+      "name": "report-status row state single-sided",
+      "ok": true,
+      "detail": "{\"seal_state\": \"拒封存\", \"seal_code\": \"REPORT_STATUS_NOT_PASSED\"}"
+    },
+    {
+      "name": "queue row blocked no official",
+      "ok": true,
+      "detail": "{\"rpt_no\": \"RPT-BAD\", \"gate_no\": \"GAT-DEEP\", \"report_status\": \"报告未过\", \"verdict\": \"禁封存\", \"score\": 20.0, \"seal_ok\": false, \"state\": \"拒封存\", \"code\": \"REPORT_STATUS_NOT_PASSED\", \"reason\": \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过"
+    },
+    {
+      "name": "seed convergence edge = all reject (no contradictory ready/archived)",
+      "ok": true,
+      "detail": "report_states=['拒封存', '拒封存'] queue_states=['拒封存', '拒封存']"
+    },
+    {
+      "name": "contention dual-session both rejected 400",
+      "ok": true,
+      "detail": "[[\"B\", 400, \"REPORT_STATUS_NOT_PASSED\", \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「\"], [\"A\", 400, \"REPORT_STATUS_NOT_PASSED\", \"未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「\"]]"
+    },
+    {
+      "name": "contention leaves zero official/any rows",
+      "ok": true,
+      "detail": "{\"report\": [\"报告未过\", \"禁封存\", 20.0], \"total\": 0, \"official\": 0}"
+    },
+    {
+      "name": "observer dedicated stamp 403",
+      "ok": true,
+      "detail": "status=403 body={\"error\": \"只读账号不可写\"}"
+    },
+    {
+      "name": "observer generic seals 403",
+      "ok": true,
+      "detail": "status=403 body={\"error\": \"只读账号不可写\"}"
+    },
+    {
+      "name": "observer attacks leave zero rows",
+      "ok": true,
+      "detail": "{\"report\": [\"报告未过\", \"禁封存\", 20.0], \"total\": 0, \"official\": 0}"
+    }
+  ],
+  "verdict": "PASS · 三面一致拒盖、双会话争用零违规、只读不可写"
+}

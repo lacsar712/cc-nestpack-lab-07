@@ -143,6 +143,46 @@ def handle(method: str, path: str, body: dict | None, cookies: dict, headers: di
         except PermissionError:
             return json_bytes({"error": "未登录"}, 401) + (None, None, None)
         return json_bytes(gate.seal_check(str((body or {}).get("rpt_no") or ""))) + (None, None, None)
+    if method == "GET" and path == "/api/gate/depth-appendix":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.depth_appendix()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/report-status":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.report_seal_status()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/seal-queue":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.seal_queue()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/guard-info":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.guard_info()) + (None, None, None)
+    if method == "POST" and path == "/api/gate/seal-stamp":
+        try:
+            user = require_write(req)
+        except PermissionError as exc:
+            return json_bytes({"error": str(exc)}, 403) + (None, None, None)
+        try:
+            out = gate.seal_stamp(body or {}, user["username"])
+        except ValueError as exc:
+            code = getattr(exc, "code", "SEAL_BLOCKED")
+            verdict = getattr(exc, "verdict", None)
+            status = 409 if code == "SEAL_ALREADY_STAMPED" else 400
+            payload = {"error": str(exc), "code": code}
+            if verdict is not None:
+                payload["verdict"] = verdict
+            return json_bytes(payload, status) + (None, None, None)
+        return json_bytes({"ok": True, "item": out["item"], "verdict": out["verdict"]}) + (None, None, None)
     if method == "GET" and path == "/api/nest/layout":
         try:
             require_login(req)

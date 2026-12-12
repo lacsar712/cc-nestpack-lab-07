@@ -1,0 +1,20 @@
+=== nestpack-07 热修压测开始 2026-12-12T08:41:40+08:00 base=http://127.0.0.1:15506 workers=16 duration=22s ===
+  登录 admin 成功，token 长度 32
+  热修前 guard 版本：1.0.0
+  [hotfix] t=4.0s 覆盖 seal_guard.py -> 2.0.0-hotfix
+  [hotfix] 热修换版：观测到 guard 版本 2.0.0-hotfix（服务未重启）
+  [hotfix] t=15.1s 还原 v1 备份
+  [hotfix] 热修还原：观测到 guard 版本 1.0.0（服务未重启）
+--- 压测统计 ---
+  攻击请求总数 5449，预期退回 5449
+  分口 {"generic_seals": 2725, "stamp": 2724}
+  状态码分布 {"400": 5449}
+  拦截码分布 {"报告未过": 2725, "REPORT_STATUS_NOT_PASSED": 2724}
+  健康检查 ok=70 fail=0
+  版本时间线 ['1.0.0', '2.0.0-hotfix', '1.0.0']
+  换版事件 v2={'at_s': 4.035, 'ok': True} 还原={'at_s': 15.053, 'ok': True}
+  DB RPT-BAD {"db_exists": true, "total_rows": 0, "official_rows": 0, "rows": [], "partial_unique_index": true}
+  队列 RPT-BAD {"official_count": 0, "seal_count": 0, "seal_ok": false, "state": "拒封存"}
+  失败样本数 0
+  结果已写入 /workspace/scripts/results/hotfix_stress_result.json
+  结论：PASS · 热修期间挡印规则全程零失灵、零违规封存单

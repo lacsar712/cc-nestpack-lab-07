@@ -41,6 +41,7 @@ window.NP = {
     let me = null;
     try { me = await this.get("/api/me"); } catch (err) { me = null; }
     if (!me || !me.user) { location.href = "/login"; return; }
+    NP.currentUser = me.user;
     const banner = document.getElementById("session-banner");
     if (banner) banner.textContent = me.user.username + " · " + me.user.role + (title ? " · " + title : "");
     if (me.user.role !== "dispatcher") {
@@ -113,3 +114,40 @@ window.NP = {
   }
 };
 NP.wireChrome();
+
+/* ===== 封存三面一致渲染辅助（报告详情 / 深度闸附页 / 封存放行队列） ===== */
+NP.escapeHtml = function (value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+};
+
+NP.sealStateChip = function (state) {
+  const s = String(state || "");
+  if (s === "拒封存") return '<span class="chip warn">拒封存 · 未过拦截</span>';
+  if (s === "已归档") return '<span class="chip ok">已归档 · 正式封存</span>';
+  if (s === "可封存") return '<span class="chip ok">可封存</span>';
+  return '<span class="chip">' + NP.escapeHtml(s || "未知") + "</span>";
+};
+
+NP.sealReasonBlock = function (item) {
+  const reason = NP.escapeHtml(item.reason || item.seal_reason || "");
+  const blockers = item.blockers || [];
+  const list = blockers.length
+    ? '<ul class="seal-blocker-list">' +
+      blockers.map((b) => "<li>" + NP.escapeHtml(b.text || b.code || "") + "</li>").join("") +
+      "</ul>"
+    : "";
+  return '<div class="seal-reason">' + reason + "</div>" + list;
+};
+
+NP.renderSealDetail = function (el, verdict) {
+  if (!el) return;
+  if (!verdict) { el.innerHTML = ""; return; }
+  const state = verdict.state || (verdict.seal_ok ? "可封存" : "拒封存");
+  el.innerHTML =
+    '<div class="seal-detail-head">' + NP.sealStateChip(state) +
+    '<span class="muted">报告 ' + NP.escapeHtml(verdict.rpt_no || "") +
+    " · 校验模块 " + NP.escapeHtml(verdict.guard_version || "") + "</span></div>" +
+    NP.sealReasonBlock(verdict);
+};

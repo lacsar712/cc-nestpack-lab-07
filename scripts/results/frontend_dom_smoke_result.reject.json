@@ -1,0 +1,170 @@
+{
+  "kind": "frontend_dom_smoke",
+  "mode": "reject",
+  "base_url": "http://127.0.0.1:15506",
+  "started_at": "2026-12-12T00:45:32.359Z",
+  "finished_at": "2026-12-12T00:45:34.766Z",
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "page_errors": [],
+  "checks": [
+    {
+      "name": "reports: two report rows rendered",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "name": "reports: RPT-BAD row blocked class",
+      "ok": true,
+      "detail": "seal-row blocked"
+    },
+    {
+      "name": "reports RPT-BAD text contains 拒封存 · 未过拦截",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD text contains 报告未过",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD text contains 禁封存",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD text contains RPT-BAD",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD text contains GAT-DEEP",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD text contains 嵌套过深",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "reports RPT-BAD row never shows 可封存 chip",
+      "ok": true,
+      "detail": "row contains 可封存"
+    },
+    {
+      "name": "reports RPT-01 also blocked by chain inners",
+      "ok": true,
+      "detail": "RPT-01拒封存 · 未过拦截报告签 报告通过 · 裁定 可封存 · 对抗分 95前往封存放行实时校验缘由关联闸 GAT-01 · 无正式归档主行未过拦截：关联作业 JOB-01 仍有 2 条内层异常：OBJ-MASK(内层伪装)、OBJ-LOOP(循环嵌套)关联作业 JOB-01 仍有 2 条内层异常：OBJ-MASK(内层伪装)、OBJ-LOOP(循环嵌套)"
+    },
+    {
+      "name": "reports live check detail shows guard version + reason",
+      "ok": true,
+      "detail": "拒封存 · 未过拦截报告 RPT-BAD · 校验模块 1.0.0未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭"
+    },
+    {
+      "name": "appendix: two gate rows rendered",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "name": "appendix GAT-DEEP blocked class",
+      "ok": true,
+      "detail": "seal-row blocked"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 拒封存 · 未过拦截",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains RPT-BAD",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 报告未过",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 禁封存",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 实测深度 9",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 允许 3",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP text contains 嵌套过深",
+      "ok": true,
+      "detail": "not found"
+    },
+    {
+      "name": "appendix GAT-DEEP row has NO 可封存 token",
+      "ok": true,
+      "detail": "闸 GAT-DEEP拒封存 · 未过拦截闸状态 嵌套过深 · 实测深度 9 / 允许 3（越界）报告详情实时校验缘由作业号 JOB-DEEP · 关联报告 RPT-BAD（报告签 报告未过 · 裁定 禁封存 · 分 20） · 判定码 REPORT_STATUS_NOT_PASSED未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状"
+    },
+    {
+      "name": "appendix meta counts 2 rejected",
+      "ok": true,
+      "detail": "校验模块 services.seal_guard v1.0.0 · 附页 2 闸 · 拒封存 2 闸 · 与报告详情 / 放行队列同源"
+    },
+    {
+      "name": "appendix live detail shows guard version",
+      "ok": true,
+      "detail": "拒封存 · 未过拦截报告 RPT-BAD · 校验模块 1.0.0未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭"
+    },
+    {
+      "name": "appendix live detail shows same 未过拦截 reason",
+      "ok": true,
+      "detail": "拒封存 · 未过拦截报告 RPT-BAD · 校验模块 1.0.0未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭"
+    },
+    {
+      "name": "queue: two rows rendered",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "name": "queue RPT-BAD blocked class",
+      "ok": true,
+      "detail": "seal-row blocked"
+    },
+    {
+      "name": "queue RPT-BAD stamp button exists and disabled",
+      "ok": true,
+      "detail": "拒盖 · 未过拦截 disabled=true"
+    },
+    {
+      "name": "queue RPT-BAD row no 可封存",
+      "ok": true,
+      "detail": "contradictory token"
+    },
+    {
+      "name": "queue RPT-BAD shows zero official count",
+      "ok": true,
+      "detail": "账册封存记录 0 条 / 正式 0 条 "
+    },
+    {
+      "name": "queue manual judge auto-shows RPT-BAD rejection",
+      "ok": true,
+      "detail": "拒封存 · 未过拦截报告 RPT-BAD · 校验模块 1.0.0未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭"
+    },
+    {
+      "name": "queue row detail renders verdict",
+      "ok": true,
+      "detail": "拒封存 · 未过拦截报告 RPT-BAD · 校验模块 1.0.0未过拦截：报告 RPT-BAD 当前挂「报告未过」红签，不是「报告通过」；报告 RPT-BAD 裁定「禁封存」（残损异常容器不得盖归档封存章）；报告 RPT-BAD 对抗分 20 低于封存线 80；关联深度闸 GAT-DEEP 未过（状态「嵌套过深」，实测深度 9 越过允许 3）；关联展开作业 JOB-DEEP 状态「嵌套过深」未闭"
+    }
+  ],
+  "fatal": null,
+  "verdict": "PASS · 真实页面脚本 DOM 渲染与交互全部符合三面收口"
+}
